@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="payment_delivery" inherit_id="website_sale_delivery_group.payment_delivery">
+        <xpath expr="//t[@t-set='delivery_group_tuple'][@t-value]" position="replace">
+            <!-- Build tuple from filtered deliveries only -->
+            <t t-set="delivery_group_tuple" t-value="[]"/>
+            <t t-foreach="delivery_groups" t-as="grp">
+                <t t-set="filtered_carriers" t-value="deliveries.filtered(lambda d: d.group_id == grp)"/>
+                <t t-set="delivery_group_tuple" t-value="delivery_group_tuple + [(grp, filtered_carriers)]"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>
